@@ -79,14 +79,14 @@ def train_model(model, X_train, y_train, X_val, y_val, epochs):
     opt = torch.optim.Adam(model.parameters(), lr = 0.001)
     criterion = nn.CrossEntropyLoss()
 
-    
+    """
     for epoch in epochs:
         for X_train, y_train in zip(X_train, y_train):
             model.train()
             loss.backward()
             opt.step()
         
-
+"""
     
 
 
