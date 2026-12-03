@@ -46,20 +46,22 @@ def build_cnn():
     # TODO: conv blocks (nn.Conv2d, activation, pooling), then nn.Flatten() and nn.Linear layers.
     
     model_cnn = nn.Sequential(
-        nn.Conv2d(1, 64, 5),
+        nn.Conv2d(1, 16, kernel_size = 5, padding = 1),
         nn.ReLU(),
         nn.MaxPool2d(2, 2),
 
-        nn.Conv2d(64, 32, 5),
+        nn.Conv2d(16, 32, kernel_size = 5, padding = 1),
         nn.ReLU(),
         nn.MaxPool2d(2, 2),
 
-        nn.Conv2d(32, 64, 5),
+        nn.Conv2d(32, 64, kernel_size = 3, padding = 1),
         nn.ReLU(),
         nn.MaxPool2d(2, 2),
 
         nn.Flatten(),
-        nn.Linear(64 * 4 * 4,128)
+        nn.Linear(64 * 2 * 2, 128),
+        nn.ReLU(),
+        nn.Linear(128, 10)
     )
 
     return model_cnn
