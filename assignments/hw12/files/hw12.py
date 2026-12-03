@@ -18,7 +18,22 @@ def build_mlp():
     Rules: 2 to 4 nn.Linear layers, hidden layers of at most 256 neurons, no convolutions.
     """
     # TODO: e.g., nn.Flatten(), then nn.Linear layers with activations.
-    raise NotImplementedError("Complete build_mlp")
+
+    model_mlp = nn.Sequential(
+        nn.Flatten(),
+        nn.Linear(28*28, 256),
+        nn.ReLU(),
+
+        nn.Linear(256, 128),
+        nn.ReLU(),
+
+        nn.Linear(128, 64),
+        nn.ReLU(),
+
+        nn.Linear(64, 10)
+    )
+
+    return model_mlp
 
 
 def build_cnn():
@@ -29,7 +44,25 @@ def build_cnn():
     1 to 2 nn.Linear layers (hidden layer of at most 128 neurons); at most 100,000 parameters.
     """
     # TODO: conv blocks (nn.Conv2d, activation, pooling), then nn.Flatten() and nn.Linear layers.
-    raise NotImplementedError("Complete build_cnn")
+    
+    model_cnn = nn.Sequential(
+        nn.Conv2d(1, 64, 5),
+        nn.ReLU(),
+        nn.MaxPool2d(2, 2),
+
+        nn.Conv2d(64, 32, 5),
+        nn.ReLU(),
+        nn.MaxPool2d(2, 2),
+
+        nn.Conv2d(32, 64, 5),
+        nn.ReLU(),
+        nn.MaxPool2d(2, 2),
+
+        nn.Flatten(),
+        nn.Linear(64 * 4 * 4,128)
+    )
+
+    return model_cnn
 
 
 def train_model(model, X_train, y_train, X_val, y_val, epochs):
@@ -40,7 +73,26 @@ def train_model(model, X_train, y_train, X_val, y_val, epochs):
     Train only on the training images; use the validation images to choose settings and to monitor training.
     """
     # TODO: mini-batches, a loss, an optimizer, and the training loop.
-    raise NotImplementedError("Complete train_model")
+
+    opt = torch.optim.Adam(model.parameters(), lr = 0.001)
+    criterion = nn.CrossEntropyLoss()
+
+    
+    for epoch in epochs:
+        for X_train, y_train in zip(X_train, y_train):
+            model.train()
+            loss.backward()
+            opt.step()
+        
+
+    
+
+
+
+
+
+
+
 
 
 if __name__ == "__main__":
